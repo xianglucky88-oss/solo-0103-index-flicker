@@ -1,0 +1,492 @@
+{
+  "name": "帧索工坊",
+  "project_shape": "frontend",
+  "modules": [
+    {
+      "id": "bit-stream",
+      "paths": [
+        "domain/bit-stream.js"
+      ],
+      "responsibility": "提供 bitStream 的领域规则或数据。",
+      "consumers": [
+        "domain/lzw.js"
+      ]
+    },
+    {
+      "id": "color-box",
+      "paths": [
+        "domain/color-box.js"
+      ],
+      "responsibility": "提供 box 的领域规则或数据。",
+      "consumers": [
+        "domain/palette.js",
+        "domain/split-box.js"
+      ]
+    },
+    {
+      "id": "compiler",
+      "paths": [
+        "domain/compiler.js"
+      ],
+      "responsibility": "提供 compile 的领域规则或数据。",
+      "consumers": [
+        "ui/product.js",
+        "tools/workflow.js"
+      ]
+    },
+    {
+      "id": "demo",
+      "paths": [
+        "domain/demo.js"
+      ],
+      "responsibility": "提供 demo 的领域规则或数据。",
+      "consumers": [
+        "ui/product.js",
+        "tools/workflow.js"
+      ]
+    },
+    {
+      "id": "diff-box",
+      "paths": [
+        "domain/diff-box.js"
+      ],
+      "responsibility": "提供 diffBox 的领域规则或数据。",
+      "consumers": [
+        "domain/patch.js"
+      ]
+    },
+    {
+      "id": "error",
+      "paths": [
+        "domain/error.js"
+      ],
+      "responsibility": "提供 colorError 的领域规则或数据。",
+      "consumers": [
+        "domain/compiler.js"
+      ]
+    },
+    {
+      "id": "frames",
+      "paths": [
+        "domain/frames.js"
+      ],
+      "responsibility": "提供 frames 的领域规则或数据。",
+      "consumers": [
+        "domain/compiler.js"
+      ]
+    },
+    {
+      "id": "gif-header",
+      "paths": [
+        "domain/gif-header.js"
+      ],
+      "responsibility": "提供 u16、gifHeader 的领域规则或数据。",
+      "consumers": [
+        "domain/gif.js",
+        "domain/gif-image.js"
+      ]
+    },
+    {
+      "id": "gif-image",
+      "paths": [
+        "domain/gif-image.js"
+      ],
+      "responsibility": "提供 gifImage 的领域规则或数据。",
+      "consumers": [
+        "domain/gif.js"
+      ]
+    },
+    {
+      "id": "gif",
+      "paths": [
+        "domain/gif.js"
+      ],
+      "responsibility": "提供 encode 的领域规则或数据。",
+      "consumers": [
+        "ui/product.js",
+        "tools/workflow.js"
+      ]
+    },
+    {
+      "id": "histogram",
+      "paths": [
+        "domain/histogram.js"
+      ],
+      "responsibility": "提供 colorKey、histogram 的领域规则或数据。",
+      "consumers": [
+        "domain/palette.js",
+        "domain/quantize.js"
+      ]
+    },
+    {
+      "id": "inspect-frame",
+      "paths": [
+        "domain/inspect-frame.js"
+      ],
+      "responsibility": "提供 inspectFrame 的领域规则或数据。",
+      "consumers": [
+        "ui/product.js",
+        "tools/workflow.js"
+      ]
+    },
+    {
+      "id": "lzw",
+      "paths": [
+        "domain/lzw.js"
+      ],
+      "responsibility": "提供 compress 的领域规则或数据。",
+      "consumers": [
+        "domain/gif-image.js"
+      ]
+    },
+    {
+      "id": "matte",
+      "paths": [
+        "domain/matte.js"
+      ],
+      "responsibility": "提供 validateMatte、flatten 的领域规则或数据。",
+      "consumers": [
+        "domain/compiler.js"
+      ]
+    },
+    {
+      "id": "nearest",
+      "paths": [
+        "domain/nearest.js"
+      ],
+      "responsibility": "提供 nearest 的领域规则或数据。",
+      "consumers": [
+        "domain/quantize.js"
+      ]
+    },
+    {
+      "id": "palette",
+      "paths": [
+        "domain/palette.js"
+      ],
+      "responsibility": "提供 palette 的领域规则或数据。",
+      "consumers": [
+        "domain/compiler.js"
+      ]
+    },
+    {
+      "id": "patch",
+      "paths": [
+        "domain/patch.js"
+      ],
+      "responsibility": "提供 patches 的领域规则或数据。",
+      "consumers": [
+        "domain/compiler.js"
+      ]
+    },
+    {
+      "id": "quantize",
+      "paths": [
+        "domain/quantize.js"
+      ],
+      "responsibility": "提供 quantize 的领域规则或数据。",
+      "consumers": [
+        "domain/compiler.js"
+      ]
+    },
+    {
+      "id": "size",
+      "paths": [
+        "domain/size.js"
+      ],
+      "responsibility": "提供 size 的领域规则或数据。",
+      "consumers": [
+        "domain/compiler.js"
+      ]
+    },
+    {
+      "id": "split-box",
+      "paths": [
+        "domain/split-box.js"
+      ],
+      "responsibility": "提供 splitBox 的领域规则或数据。",
+      "consumers": [
+        "domain/palette.js"
+      ]
+    },
+    {
+      "id": "sub-blocks",
+      "paths": [
+        "domain/sub-blocks.js"
+      ],
+      "responsibility": "提供 subBlocks 的领域规则或数据。",
+      "consumers": [
+        "domain/gif-image.js"
+      ]
+    },
+    {
+      "id": "timeline",
+      "paths": [
+        "domain/timeline.js"
+      ],
+      "responsibility": "提供 timeline 的领域规则或数据。",
+      "consumers": [
+        "domain/compiler.js"
+      ]
+    }
+  ],
+  "workflows": [
+    {
+      "id": "input",
+      "name": "帧素材校验",
+      "entry": "ui/product.js 与 tools/workflow.js",
+      "module_ids": [
+        "compiler",
+        "frames",
+        "size"
+      ],
+      "steps": [
+        "使用示例输入进入 compiler 的处理流程",
+        "由 frames、size 生成或检查业务结果"
+      ],
+      "success": "RGBA 数组长度不合画幅时拒绝载入。",
+      "failure": "运行该样例命令时，上述结果无法成立并触发断言失败。",
+      "verification": "npm run check -- input"
+    },
+    {
+      "id": "matte",
+      "name": "透明像素铺底",
+      "entry": "ui/product.js 与 tools/workflow.js",
+      "module_ids": [
+        "compiler",
+        "frames",
+        "matte"
+      ],
+      "steps": [
+        "使用示例输入进入 compiler 的处理流程",
+        "由 frames、matte 生成或检查业务结果"
+      ],
+      "success": "完全透明的源像素使用给定底色。",
+      "failure": "运行该样例命令时，上述结果无法成立并触发断言失败。",
+      "verification": "npm run check -- matte"
+    },
+    {
+      "id": "palette",
+      "name": "生成全局色表",
+      "entry": "ui/product.js 与 tools/workflow.js",
+      "module_ids": [
+        "compiler",
+        "palette",
+        "quantize"
+      ],
+      "steps": [
+        "使用示例输入进入 compiler 的处理流程",
+        "由 palette、quantize 生成或检查业务结果"
+      ],
+      "success": "可见色不超过配置阈值，索引 0 留给差分透明。",
+      "failure": "运行该样例命令时，上述结果无法成立并触发断言失败。",
+      "verification": "npm run check -- palette"
+    },
+    {
+      "id": "quantize",
+      "name": "定量减色",
+      "entry": "ui/product.js 与 tools/workflow.js",
+      "module_ids": [
+        "compiler",
+        "quantize",
+        "error",
+        "palette"
+      ],
+      "steps": [
+        "使用示例输入进入 compiler 的处理流程",
+        "由 quantize、error、palette 生成或检查业务结果"
+      ],
+      "success": "固定输入的色表可复现，样例能测到非零 RGB 误差。",
+      "failure": "运行该样例命令时，上述结果无法成立并触发断言失败。",
+      "verification": "npm run check -- quantize"
+    },
+    {
+      "id": "timing",
+      "name": "时间轴合计",
+      "entry": "ui/product.js 与 tools/workflow.js",
+      "module_ids": [
+        "compiler",
+        "frames",
+        "timeline"
+      ],
+      "steps": [
+        "使用示例输入进入 compiler 的处理流程",
+        "由 frames、timeline 生成或检查业务结果"
+      ],
+      "success": "最后一帧结束时刻等于输入停留时长总和。",
+      "failure": "运行该样例命令时，上述结果无法成立并触发断言失败。",
+      "verification": "npm run check -- timing"
+    },
+    {
+      "id": "rectangle",
+      "name": "局部变更范围",
+      "entry": "ui/product.js 与 tools/workflow.js",
+      "module_ids": [
+        "compiler",
+        "patch",
+        "diff-box"
+      ],
+      "steps": [
+        "使用示例输入进入 compiler 的处理流程",
+        "由 patch、diff-box 生成或检查业务结果"
+      ],
+      "success": "首帧覆盖全幅，样例移动帧中有小于全幅的矩形。",
+      "failure": "运行该样例命令时，上述结果无法成立并触发断言失败。",
+      "verification": "npm run check -- rectangle"
+    },
+    {
+      "id": "hold",
+      "name": "静止画面延时",
+      "entry": "ui/product.js 与 tools/workflow.js",
+      "module_ids": [
+        "patch",
+        "diff-box",
+        "timeline"
+      ],
+      "steps": [
+        "使用示例输入进入 patch 的处理流程",
+        "由 diff-box、timeline 生成或检查业务结果"
+      ],
+      "success": "重复末帧用透明单像素追加，并保留原 350 毫秒停留。",
+      "failure": "运行该样例命令时，上述结果无法成立并触发断言失败。",
+      "verification": "npm run check -- hold"
+    },
+    {
+      "id": "reconstruct",
+      "name": "差分重建整帧",
+      "entry": "ui/product.js 与 tools/workflow.js",
+      "module_ids": [
+        "compiler",
+        "quantize",
+        "patch",
+        "diff-box"
+      ],
+      "steps": [
+        "使用示例输入进入 compiler 的处理流程",
+        "由 quantize、patch、diff-box 生成或检查业务结果"
+      ],
+      "success": "将差分贴回画布后逐帧还原各像素索引。",
+      "failure": "运行该样例命令时，上述结果无法成立并触发断言失败。",
+      "verification": "npm run check -- reconstruct"
+    },
+    {
+      "id": "frame",
+      "name": "单帧探查",
+      "entry": "ui/product.js 与 tools/workflow.js",
+      "module_ids": [
+        "compiler",
+        "quantize",
+        "inspect-frame"
+      ],
+      "steps": [
+        "使用示例输入进入 compiler 的处理流程",
+        "由 quantize、inspect-frame 生成或检查业务结果"
+      ],
+      "success": "减色 RGBA 预览缓冲区覆盖原画布完整尺寸。",
+      "failure": "运行该样例命令时，上述结果无法成立并触发断言失败。",
+      "verification": "npm run check -- frame"
+    },
+    {
+      "id": "gif",
+      "name": "GIF 封装",
+      "entry": "ui/product.js 与 tools/workflow.js",
+      "module_ids": [
+        "gif",
+        "gif-header",
+        "gif-image",
+        "lzw"
+      ],
+      "steps": [
+        "使用示例输入进入 gif 的处理流程",
+        "由 gif-header、gif-image、lzw 生成或检查业务结果"
+      ],
+      "success": "GIF89a 文件头与结束块有效，固定输入得到相同字节。",
+      "failure": "运行该样例命令时，上述结果无法成立并触发断言失败。",
+      "verification": "npm run check -- gif"
+    }
+  ],
+  "complexity": {
+    "mechanisms": [
+      {
+        "id": "input",
+        "name": "帧素材校验",
+        "workflow_ids": [
+          "input"
+        ],
+        "description": "RGBA 数组长度不合画幅时拒绝载入。"
+      },
+      {
+        "id": "matte",
+        "name": "透明像素铺底",
+        "workflow_ids": [
+          "matte"
+        ],
+        "description": "完全透明的源像素使用给定底色。"
+      },
+      {
+        "id": "palette",
+        "name": "生成全局色表",
+        "workflow_ids": [
+          "palette"
+        ],
+        "description": "可见色不超过配置阈值，索引 0 留给差分透明。"
+      },
+      {
+        "id": "quantize",
+        "name": "定量减色",
+        "workflow_ids": [
+          "quantize"
+        ],
+        "description": "固定输入的色表可复现，样例能测到非零 RGB 误差。"
+      },
+      {
+        "id": "timing",
+        "name": "时间轴合计",
+        "workflow_ids": [
+          "timing"
+        ],
+        "description": "最后一帧结束时刻等于输入停留时长总和。"
+      },
+      {
+        "id": "rectangle",
+        "name": "局部变更范围",
+        "workflow_ids": [
+          "rectangle"
+        ],
+        "description": "首帧覆盖全幅，样例移动帧中有小于全幅的矩形。"
+      },
+      {
+        "id": "hold",
+        "name": "静止画面延时",
+        "workflow_ids": [
+          "hold"
+        ],
+        "description": "重复末帧用透明单像素追加，并保留原 350 毫秒停留。"
+      },
+      {
+        "id": "reconstruct",
+        "name": "差分重建整帧",
+        "workflow_ids": [
+          "reconstruct"
+        ],
+        "description": "将差分贴回画布后逐帧还原各像素索引。"
+      },
+      {
+        "id": "frame",
+        "name": "单帧探查",
+        "workflow_ids": [
+          "frame"
+        ],
+        "description": "减色 RGBA 预览缓冲区覆盖原画布完整尺寸。"
+      },
+      {
+        "id": "gif",
+        "name": "GIF 封装",
+        "workflow_ids": [
+          "gif"
+        ],
+        "description": "GIF89a 文件头与结束块有效，固定输入得到相同字节。"
+      }
+    ]
+  }
+}
