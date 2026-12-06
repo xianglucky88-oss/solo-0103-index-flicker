@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>GIF 首画面渐进交付工作台</title>
+  <link rel="stylesheet" href="/style.css">
+  <style>
+    .proof-checker { background-image: linear-gradient(45deg,#ddd 25%,transparent 25%),linear-gradient(-45deg,#ddd 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#ddd 75%),linear-gradient(-45deg,transparent 75%,#ddd 75%); background-size:16px 16px; background-position:0 0,0 8px,8px -8px,-8px 0; }
+    #proof { width:min(256px,100%); height:auto; image-rendering:pixelated; background:transparent; }
+    .row-grid { display:grid; grid-template-columns:repeat(16,1fr); gap:2px; max-height:220px; overflow:auto; margin:.6rem 0; }
+    .row-cell { height:14px; border:1px solid var(--line); font-size:0; }
+    .row-cell.received { background:var(--accent); border-color:var(--accent); }
+    .row-cell.missing { background:#fff; }
+    #log { white-space:pre-wrap; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:.78rem; background:#241638; color:#e9ddff; padding:.8rem; border-radius:4px; max-height:220px; overflow:auto; }
+    #animation { width:min(256px,100%); image-rendering:pixelated; }
+    .badge { display:inline-block; padding:.15rem .5rem; border-radius:999px; font-size:.8rem; margin-right:.35rem; background:#e7dff7; }
+    .badge.bad { background:#f6d7d7; color:#7a1f1f; }
+    .badge.good { background:#d9f2df; color:#175c2b; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>GIF 首画面渐进交付工作台</h1>
+    <p>按绝对偏移接收分段，只消费连续前缀；完整子块才解码整行，乱序、重复、冲突、缺尾标和结束确认均有明确状态。</p>
+    <p><a href="/index.html">返回帧索工坊</a></p>
+  </header>
+  <main>
+    <div class="layout">
+      <section class="surface">
+        <h2>校样画布（64×128）</h2>
+        <div class="proof-checker"><canvas id="proof" width="64" height="128" aria-label="渐进首画面校样"></canvas></div>
+        <div id="badges"></div>
+        <p id="meta" class="controls"></p>
+        <div class="controls">
+          <button id="cutoff">交 77 字节截止</button>
+          <button id="ooo">乱序后半 + 重复</button>
+          <button id="fill">补齐当前流</button>
+          <button id="confirm">收到结束确认</button>
+          <button id="complete">顺序交完整两帧</button>
+        </div>
+        <div class="controls">
+          <button id="missing">缺尾标场景</button>
+          <button id="conflict">字节冲突场景</button>
+          <button id="trailerGap">尾标先到·后帧缺口</button>
+          <label>载入本地 GIF <input id="file" type="file" accept=".gif,image/gif"></label>
+        </div>
+        <h3>128 个实际行状态</h3>
+        <div id="rows" class="row-grid" aria-label="行接收状态"></div>
+      </section>
+      <section class="surface">
+        <h2>发布回读动画</h2>
+        <img id="animation" alt="完整确认后的 GIF 动画" hidden>
+        <p id="publishState">尚未发布：必须收齐、见到 0x3B 尾标并收到结束确认。</p>
+        <h2>工作台日志</h2>
+        <pre id="log"></pre>
+        <details>
+          <summary>工单向量</summary>
+          <p>64×128；两可见色（#D62728 / #1E40AF）；不写 NETSCAPE 循环扩展。y=0、8、…、64 为纯色；其余行左半索引 0、右半索引 1。绝对截止 77 字节，首图最多 64 个数据子块；截止时第一个 6 字节子块完整并解出第 0/64 行，第二个 32 字节子块差最后一字节。后接 32×8 局部变更帧，停留 200ms；首帧停留 350ms。</p>
+        </details>
+      </section>
+    </div>
+  </main>
+  <script type="module" src="/ui/progressive-workbench.js"></script>
+</body>
+</html>

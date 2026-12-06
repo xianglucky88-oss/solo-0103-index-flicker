@@ -47,6 +47,10 @@
     {
       "workflow_id": "gif",
       "command": "npm run check -- gif"
+    },
+    {
+      "workflow_id": "progressive",
+      "command": "npm run check -- progressive"
     }
   ]
 }

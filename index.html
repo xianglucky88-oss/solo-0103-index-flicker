@@ -1,6 +1,6 @@
 <!doctype html>
  <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>帧索工坊</title><link rel="stylesheet" href="/style.css"></head>
- <body><header><h1>帧索工坊</h1><p>把短图标动画编成索引色 GIF，查看每帧保留范围与色差。</p></header>
+ <body><header><h1>帧索工坊</h1><p>把短图标动画编成索引色 GIF，查看每帧保留范围与色差。</p><p><a href="/ui/progressive.html">GIF 首画面渐进交付工作台 →</a></p></header>
  <main>
 <div class="layout"><section class="surface"><h2>量化与原帧</h2><div class="controls"><label for="frame">帧 <input id="frame" type="range" min="0" value="0"></label><span id="elapsed"></span></div><div class="frames"><canvas id="quantized" aria-label="量化后帧"></canvas><canvas id="original" aria-label="铺底后的原帧"></canvas></div><div id="downloads"></div></section><section><h2>GIF 预览</h2><img id="animation" alt="导出 GIF 的浏览器解码预览"><h2>全局色表</h2><div id="palette"></div></section></div><h2>各帧证据</h2><div id="records" class="data"></div><details><summary>JSON 素材</summary><div class="controls"><button id="sample">载入示例</button><label>导入文件 <input id="upload" type="file" accept=".json,application/json"></label></div><label for="source">素材内容</label><textarea id="source" spellcheck="false" rows="6"></textarea><button id="apply">编译动画</button></details><p id="status" role="status"></p></main>
  <script type="module" src="/ui/start.js"></script></body></html>

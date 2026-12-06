@@ -9,10 +9,13 @@
 ```sh
 npm run build
 npm run check
+npm run check:progressive
 npm start
 ```
 
 打开 `http://127.0.0.1:8080`。端口冲突时可以执行 `PORT=8081 npm start`。如需从其他机器访问，请按部署环境设置 `HOST`。
+
+渐进交付工作台页面位于 `/ui/progressive.html`（先执行 `npm run build`）。`npm run check:progressive` 会按工单生成 64×128、两可见色、未声明循环次数的 GIF，验证 77 字节截止处的 `0/64` 行证据、64 个子块上限、乱序重复等价、局部变更帧、缺尾标、字节冲突和尾标先到/后帧缺口，并发布 `artifacts/progressive-delivery.gif` 后完整回读。
 
 ```sh
 docker build -t index-flicker .

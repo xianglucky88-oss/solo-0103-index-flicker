@@ -30,5 +30,15 @@
 | 差分重建整帧 | `npm run check -- reconstruct` | 将差分贴回画布后逐帧还原各像素索引。 |
 | 单帧探查 | `npm run check -- frame` | 减色 RGBA 预览缓冲区覆盖原画布完整尺寸。 |
 | GIF 封装 | `npm run check -- gif` | GIF89a 文件头与结束块有效，固定输入得到相同字节。 |
+| 首画面渐进交付 | `npm run check -- progressive` | 64×128 两色无循环向量在 77 字节截止时收全一个首图子块并解出第 0/64 行；验证乱序/重复、跨子块码宽、整行归位、局部变更帧、缺尾标、字节冲突、尾标先到但后帧缺口、结束确认闸门与发布回读。 |
 
-`npm run check` 会执行表中所有检查。样例覆盖当前交付的生产入口，全面的设备、平台和性能测试仍待展开。
+`npm run check` 会执行表中所有检查。`npm run check:progressive` 会额外运行独立渐进交付场景，并把已发布且完整回读的样例写到 `artifacts/progressive-delivery.gif` 与 `artifacts/progressive-delivery-report.json`。构建后可打开 `/ui/progressive.html` 使用浏览器工作台。样例覆盖当前交付的生产入口，全面的设备、平台和性能测试仍待展开。
+
+## 渐进交付语义
+
+- `domain/progressive-gif.js` 提供绝对偏移分段存储、连续前缀消费、冲突检测、增量 GIF/LZW 解析、交错行归位和行校样快照。
+- `domain/progressive-fixture.js` 生成工单指定的 64×128、两可见色、无循环扩展、77 字节截止、最多 64 个首图数据子块以及后续 32×8 局部变更帧。
+- 色表和 GIF 数据子块收全后才使用；LZW 位流跨子块承接，清表与码宽按实际码流处理。
+- 只提交由完整子块解出的完整行；未到齐行标记 `missing`，已显示行不因后续乱序、重复或新帧而消失、变色或移位。
+- 只有连续字节收齐、见到 `0x3B` 尾标并收到 `confirmEnd()` 结束确认后才进入播放/发布；缺口、缺尾标或解码错误冻结校样并记录绝对偏移。
+

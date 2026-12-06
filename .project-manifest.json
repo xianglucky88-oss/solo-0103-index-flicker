@@ -108,6 +108,40 @@
       ]
     },
     {
+      "id": "progressive-gif",
+      "paths": [
+        "domain/progressive-gif.js"
+      ],
+      "responsibility": "提供绝对偏移分段、连续前缀、冲突冻结、增量 GIF/LZW 解码、交错行归位与渐进预览。",
+      "consumers": [
+        "domain/progressive-delivery.js",
+        "tools/progressive-check.js",
+        "ui/progressive-workbench.js"
+      ]
+    },
+    {
+      "id": "progressive-fixture",
+      "paths": [
+        "domain/progressive-fixture.js"
+      ],
+      "responsibility": "生成 64×128 两色、77 字节截止、64 个首图子块和局部变更帧的工单向量。",
+      "consumers": [
+        "domain/progressive-delivery.js",
+        "tools/progressive-check.js",
+        "ui/progressive-workbench.js"
+      ]
+    },
+    {
+      "id": "progressive-delivery",
+      "paths": [
+        "domain/progressive-delivery.js"
+      ],
+      "responsibility": "提供渐进交付工作台的稳定模块入口与语义别名。",
+      "consumers": [
+        "ui/progressive-workbench.js"
+      ]
+    },
+    {
       "id": "histogram",
       "paths": [
         "domain/histogram.js"
@@ -403,6 +437,29 @@
       "success": "GIF89a 文件头与结束块有效，固定输入得到相同字节。",
       "failure": "运行该样例命令时，上述结果无法成立并触发断言失败。",
       "verification": "npm run check -- gif"
+    },
+    {
+      "id": "progressive",
+      "name": "GIF 首画面渐进交付",
+      "entry": "domain/progressive-gif.js、tools/progressive-check.js 与 ui/progressive-workbench.js",
+      "module_ids": [
+        "progressive-gif",
+        "progressive-fixture",
+        "progressive-delivery",
+        "gif",
+        "lzw",
+        "sub-blocks"
+      ],
+      "steps": [
+        "生成 64×128、两可见色、未声明循环次数的工单 GIF，并在 77 字节绝对截止处接收实交前缀",
+        "验证一个完整首图数据子块已收全且第 0/64 行被真正解出，首图终止字节未到",
+        "验证跨码宽子块后半先到且重复时，补齐连续前缀后的预览与顺序到达一致",
+        "追加 32×8 局部变更帧，并验证缺尾标、字节冲突、尾标先到但后帧缺口及结束确认闸门",
+        "完整确认后发布 GIF，写盘并完整回读比较字节与重新解析"
+      ],
+      "success": "9 组渐进交付断言全部通过，artifacts/progressive-delivery.gif 回读 SHA-256 与实际发布字节一致。",
+      "failure": "运行 npm run check -- progressive 时，任一截止行、乱序等价、冻结定位或发布回读断言失败。",
+      "verification": "npm run check -- progressive"
     }
   ],
   "complexity": {

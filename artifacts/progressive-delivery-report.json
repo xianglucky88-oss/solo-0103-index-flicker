@@ -1,0 +1,133 @@
+{
+  "generatedAt": "2026-12-06T13:39:08.329Z",
+  "ticket": {
+    "width": 64,
+    "height": 128,
+    "visibleColors": 2,
+    "byteCutoff": 77,
+    "maxFirstImageDataSubblocks": 64,
+    "firstChunkBytes": 6,
+    "secondChunkBytes": 32,
+    "firstFrameDelayCentiseconds": 35,
+    "secondFrameDelayCentiseconds": 20,
+    "localChange": {
+      "x": 32,
+      "y": 64,
+      "width": 32,
+      "height": 8,
+      "index": 1
+    }
+  },
+  "ticketEvidence": {
+    "byteCutoff0_64": {
+      "notation": "0/64",
+      "absoluteCutoffBytes": 77,
+      "actualPrefixBytes": 77,
+      "completeFirstImageSubblocks": 1,
+      "firstCommittedRow": 0,
+      "rowWidthPixels": 64,
+      "committedRowCount": 1,
+      "row0MatchesTicket": true,
+      "firstImageTerminatorReceived": false
+    },
+    "subblockCap0_1": {
+      "notation": "0/1",
+      "maxFirstImageDataSubblocks": 64,
+      "totalFirstImageDataSubblocks": 64,
+      "cutoffCompleteSubblocks": 1,
+      "firstCommittedRow": 0,
+      "committedRowCountAtCutoff": 1
+    }
+  },
+  "checks": [
+    {
+      "name": "工单向量：64×128、两可见色、无循环扩展、64 个首图子块、77 字节截止",
+      "ok": true
+    },
+    {
+      "name": "77 字节实交流水线：收全一个子块并真正解出第 0/64 行，其余行未收到",
+      "ok": true
+    },
+    {
+      "name": "跨码宽子块后半先到且重复：补齐连续前缀后与顺序到达预览一致",
+      "ok": true
+    },
+    {
+      "name": "交错首图：四 pass 输出按实际行序放回 64×128 画布",
+      "ok": true
+    },
+    {
+      "name": "局部变更帧保留停留和矩形位置，完整动画可发布并完整回读",
+      "ok": true
+    },
+    {
+      "name": "缺尾标：结束确认冻结校样、定位 433，并停止交付文件",
+      "ok": true
+    },
+    {
+      "name": "字节冲突：停在首个冲突绝对偏移并保留上次预览，后续段不再消费",
+      "ok": true
+    },
+    {
+      "name": "尾标先到但后帧有缺口：补齐后见到尾标仍等待结束确认",
+      "ok": true
+    },
+    {
+      "name": "LZW 解码错误：冻结校样并给出帧和净荷绝对位置",
+      "ok": true
+    }
+  ],
+  "cutoff": {
+    "absoluteBytes": 77,
+    "firstControlOffset": 19,
+    "firstDescriptorOffset": 27,
+    "firstMinimumOffset": 37,
+    "firstDataOffset": 38,
+    "firstLengthOffset": 38,
+    "firstPayloadOffset": 39,
+    "firstChunkBytes": 6,
+    "secondLengthOffset": 45,
+    "secondPayloadOffset": 46,
+    "secondChunkBytes": 32,
+    "secondLastDataOffset": 77,
+    "cutoffExcludesSecondLastPayload": true
+  },
+  "publish": {
+    "ok": true,
+    "path": "/workspace/artifacts/progressive-delivery.gif",
+    "bytes": 434,
+    "readbackBytes": 434,
+    "sha256": "93895f5ad15ee02be8c1c27d75133ac7ffe54b9a668bbede5328aeead9b6a406",
+    "frames": 2,
+    "loopDeclared": false
+  },
+  "scenarios": {
+    "outOfOrder": {
+      "ok": true,
+      "path": "/tmp/progressive-gif-W4IrXd/ooo-published.gif",
+      "bytes": 434,
+      "readbackBytes": 434,
+      "sha256": "93895f5ad15ee02be8c1c27d75133ac7ffe54b9a668bbede5328aeead9b6a406",
+      "frames": 2,
+      "loopDeclared": false
+    },
+    "completeReadback": {
+      "ok": true,
+      "path": "/tmp/progressive-gif-W4IrXd/complete-published.gif",
+      "bytes": 434,
+      "readbackBytes": 434,
+      "sha256": "93895f5ad15ee02be8c1c27d75133ac7ffe54b9a668bbede5328aeead9b6a406",
+      "frames": 2,
+      "loopDeclared": false
+    },
+    "trailerGap": {
+      "ok": true,
+      "path": "/tmp/progressive-gif-W4IrXd/trailer-gap-filled.gif",
+      "bytes": 434,
+      "readbackBytes": 434,
+      "sha256": "93895f5ad15ee02be8c1c27d75133ac7ffe54b9a668bbede5328aeead9b6a406",
+      "frames": 2,
+      "loopDeclared": false
+    }
+  }
+}
