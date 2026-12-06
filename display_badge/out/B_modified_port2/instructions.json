@@ -1,0 +1,66 @@
+{
+  "tick_ms": 10,
+  "dwell_ticks": 2,
+  "boundary_times_ms": [
+    20,
+    40,
+    60,
+    80
+  ],
+  "initial_slot_rgb": {
+    "0": [
+      1,
+      1,
+      1
+    ],
+    "1": [
+      1,
+      1,
+      1
+    ]
+  },
+  "write_port": 2,
+  "total_writes": 4,
+  "commands": [
+    {
+      "at_ms": 40,
+      "entering_frame": 2,
+      "slot": 0,
+      "rgb": [
+        3,
+        3,
+        3
+      ]
+    },
+    {
+      "at_ms": 40,
+      "entering_frame": 2,
+      "slot": 1,
+      "rgb": [
+        9,
+        9,
+        9
+      ]
+    },
+    {
+      "at_ms": 60,
+      "entering_frame": 3,
+      "slot": 0,
+      "rgb": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "at_ms": 60,
+      "entering_frame": 3,
+      "slot": 1,
+      "rgb": [
+        1,
+        1,
+        1
+      ]
+    }
+  ]
+}
