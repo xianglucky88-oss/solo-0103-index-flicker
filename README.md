@@ -14,13 +14,6 @@ npm start
 
 打开 `http://127.0.0.1:8080`。端口冲突时可以执行 `PORT=8081 npm start`。如需从其他机器访问，请按部署环境设置 `HOST`。
 
-```sh
-docker build -t index-flicker .
-docker run --rm -p 127.0.0.1:8080:8080 index-flicker
-```
-
-Docker 构建需要本地已有 `node:22-bookworm` 镜像或能从镜像仓库拉取它。
-
 ## 使用
 
 查看动画和逐帧的源画面与减色画面、停留时长、差分矩形和误差，再下载 GIF89a。「JSON 素材」中可编辑示例数据，也可上传同结构 JSON 后应用。
