@@ -108,6 +108,75 @@
       ]
     },
     {
+      "id": "gif-parse",
+      "paths": [
+        "domain/gif-parse.js"
+      ],
+      "responsibility": "提供 parse 的领域规则或数据。",
+      "consumers": [
+        "domain/gif-clip-verify.js",
+        "ui/clip.js",
+        "tools/workflow.js"
+      ]
+    },
+    {
+      "id": "gif-play",
+      "paths": [
+        "domain/gif-play.js"
+      ],
+      "responsibility": "提供 playback 的领域规则或数据。",
+      "consumers": [
+        "domain/gif-clip.js",
+        "domain/gif-clip-verify.js",
+        "ui/clip.js",
+        "tools/workflow.js"
+      ]
+    },
+    {
+      "id": "gif-clip",
+      "paths": [
+        "domain/gif-clip.js"
+      ],
+      "responsibility": "提供 Cutoff、clip、cropFlatten 的领域规则或数据。",
+      "consumers": [
+        "ui/clip.js",
+        "tools/workflow.js"
+      ]
+    },
+    {
+      "id": "gif-tile",
+      "paths": [
+        "domain/gif-tile.js"
+      ],
+      "responsibility": "提供 tile 的领域规则或数据。",
+      "consumers": [
+        "domain/gif-clip-encode.js",
+        "tools/workflow.js"
+      ]
+    },
+    {
+      "id": "gif-clip-encode",
+      "paths": [
+        "domain/gif-clip-encode.js"
+      ],
+      "responsibility": "提供 encodeClip 的领域规则或数据。",
+      "consumers": [
+        "ui/clip.js",
+        "tools/workflow.js"
+      ]
+    },
+    {
+      "id": "gif-clip-verify",
+      "paths": [
+        "domain/gif-clip-verify.js"
+      ],
+      "responsibility": "提供 verifyClip 的领域规则或数据。",
+      "consumers": [
+        "ui/clip.js",
+        "tools/workflow.js"
+      ]
+    },
+    {
       "id": "histogram",
       "paths": [
         "domain/histogram.js"
@@ -134,9 +203,10 @@
       "paths": [
         "domain/lzw.js"
       ],
-      "responsibility": "提供 compress 的领域规则或数据。",
+      "responsibility": "提供 compress、decompress 的领域规则或数据。",
       "consumers": [
-        "domain/gif-image.js"
+        "domain/gif-image.js",
+        "domain/gif-parse.js"
       ]
     },
     {
@@ -403,6 +473,107 @@
       "success": "GIF89a 文件头与结束块有效，固定输入得到相同字节。",
       "failure": "运行该样例命令时，上述结果无法成立并触发断言失败。",
       "verification": "npm run check -- gif"
+    },
+    {
+      "id": "clipdecode",
+      "name": "来件 GIF 解码",
+      "entry": "ui/clip.js 与 tools/workflow.js",
+      "module_ids": [
+        "gif-parse",
+        "gif-play",
+        "lzw"
+      ],
+      "steps": [
+        "将来件字节进入 gif-parse 的解析流程",
+        "由 gif-play 重放显示语义并核对各段画面"
+      ],
+      "success": "还原图像块、停留与循环信息，重放画布与源索引逐帧一致。",
+      "failure": "运行该样例命令时，上述结果无法成立并触发断言失败。",
+      "verification": "npm run check -- clipdecode"
+    },
+    {
+      "id": "clipsemantics",
+      "name": "来件显示语义",
+      "entry": "ui/clip.js 与 tools/workflow.js",
+      "module_ids": [
+        "gif-parse",
+        "gif-play"
+      ],
+      "steps": [
+        "将来件字节进入 gif-parse 的解析流程",
+        "由 gif-play 重放显示语义并核对各段画面"
+      ],
+      "success": "透明跳过、恢复上一底板、清除与零停留更新按来件语义重建各段画面。",
+      "failure": "运行该样例命令时，上述结果无法成立并触发断言失败。",
+      "verification": "npm run check -- clipsemantics"
+    },
+    {
+      "id": "clipcut",
+      "name": "选区截取",
+      "entry": "ui/clip.js 与 tools/workflow.js",
+      "module_ids": [
+        "gif-clip",
+        "gif-play",
+        "matte"
+      ],
+      "steps": [
+        "将来件字节进入 gif-clip 的截取流程",
+        "由 gif-play、matte 生成或检查业务结果"
+      ],
+      "success": "首尾只保留选区实际占用时长，裁区 RGB 与来件一致。",
+      "failure": "运行该样例命令时，上述结果无法成立并触发断言失败。",
+      "verification": "npm run check -- clipcut"
+    },
+    {
+      "id": "clipcolors",
+      "name": "多色画面分块",
+      "entry": "ui/clip.js 与 tools/workflow.js",
+      "module_ids": [
+        "gif-tile",
+        "gif-clip-encode",
+        "gif-clip-verify"
+      ],
+      "steps": [
+        "将多色画面进入 gif-tile 的分块流程",
+        "由 gif-clip-encode、gif-clip-verify 生成或检查业务结果"
+      ],
+      "success": "超过 256 色的画面拆成多个带局部色表的图像块，重开不丢色。",
+      "failure": "运行该样例命令时，上述结果无法成立并触发断言失败。",
+      "verification": "npm run check -- clipcolors"
+    },
+    {
+      "id": "clipcorrupt",
+      "name": "坏块截止",
+      "entry": "ui/clip.js 与 tools/workflow.js",
+      "module_ids": [
+        "gif-parse",
+        "gif-clip",
+        "gif-play"
+      ],
+      "steps": [
+        "将含坏块的来件进入 gif-parse 的解析流程",
+        "由 gif-clip、gif-play 生成或检查业务结果"
+      ],
+      "success": "指出坏块与截止刻，之前时间完整可裁，超出时提示可裁到哪里。",
+      "failure": "运行该样例命令时，上述结果无法成立并触发断言失败。",
+      "verification": "npm run check -- clipcorrupt"
+    },
+    {
+      "id": "clipround",
+      "name": "单轮成品核对",
+      "entry": "ui/clip.js 与 tools/workflow.js",
+      "module_ids": [
+        "gif-clip",
+        "gif-clip-encode",
+        "gif-clip-verify"
+      ],
+      "steps": [
+        "将选区结果进入 gif-clip-encode 的封装流程",
+        "由 gif-clip-verify 重开核对业务结果"
+      ],
+      "success": "成品不循环，重开后正停留期间每刻裁区 RGB 与停留时长核对通过。",
+      "failure": "运行该样例命令时，上述结果无法成立并触发断言失败。",
+      "verification": "npm run check -- clipround"
     }
   ],
   "complexity": {
@@ -486,6 +657,54 @@
           "gif"
         ],
         "description": "GIF89a 文件头与结束块有效，固定输入得到相同字节。"
+      },
+      {
+        "id": "clipdecode",
+        "name": "来件 GIF 解码",
+        "workflow_ids": [
+          "clipdecode"
+        ],
+        "description": "还原图像块、停留与循环信息，重放画布与源索引逐帧一致。"
+      },
+      {
+        "id": "clipsemantics",
+        "name": "来件显示语义",
+        "workflow_ids": [
+          "clipsemantics"
+        ],
+        "description": "透明跳过、恢复上一底板、清除与零停留更新按来件语义重建各段画面。"
+      },
+      {
+        "id": "clipcut",
+        "name": "选区截取",
+        "workflow_ids": [
+          "clipcut"
+        ],
+        "description": "首尾只保留选区实际占用时长，裁区 RGB 与来件一致。"
+      },
+      {
+        "id": "clipcolors",
+        "name": "多色画面分块",
+        "workflow_ids": [
+          "clipcolors"
+        ],
+        "description": "超过 256 色的画面拆成多个带局部色表的图像块，重开不丢色。"
+      },
+      {
+        "id": "clipcorrupt",
+        "name": "坏块截止",
+        "workflow_ids": [
+          "clipcorrupt"
+        ],
+        "description": "指出坏块与截止刻，之前时间完整可裁，超出时提示可裁到哪里。"
+      },
+      {
+        "id": "clipround",
+        "name": "单轮成品核对",
+        "workflow_ids": [
+          "clipround"
+        ],
+        "description": "成品不循环，重开后正停留期间每刻裁区 RGB 与停留时长核对通过。"
       }
     ]
   }

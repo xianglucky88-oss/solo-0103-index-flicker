@@ -47,6 +47,30 @@
     {
       "workflow_id": "gif",
       "command": "npm run check -- gif"
+    },
+    {
+      "workflow_id": "clipdecode",
+      "command": "npm run check -- clipdecode"
+    },
+    {
+      "workflow_id": "clipsemantics",
+      "command": "npm run check -- clipsemantics"
+    },
+    {
+      "workflow_id": "clipcut",
+      "command": "npm run check -- clipcut"
+    },
+    {
+      "workflow_id": "clipcolors",
+      "command": "npm run check -- clipcolors"
+    },
+    {
+      "workflow_id": "clipcorrupt",
+      "command": "npm run check -- clipcorrupt"
+    },
+    {
+      "workflow_id": "clipround",
+      "command": "npm run check -- clipround"
     }
   ]
 }
