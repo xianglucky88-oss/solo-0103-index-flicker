@@ -47,6 +47,38 @@
     {
       "workflow_id": "gif",
       "command": "npm run check -- gif"
+    },
+    {
+      "workflow_id": "click_input",
+      "command": "npm run check -- click_input"
+    },
+    {
+      "workflow_id": "click_matte",
+      "command": "npm run check -- click_matte"
+    },
+    {
+      "workflow_id": "click_slots",
+      "command": "npm run check -- click_slots"
+    },
+    {
+      "workflow_id": "click_error",
+      "command": "npm run check -- click_error"
+    },
+    {
+      "workflow_id": "click_blocks",
+      "command": "npm run check -- click_blocks"
+    },
+    {
+      "workflow_id": "click_decode",
+      "command": "npm run check -- click_decode"
+    },
+    {
+      "workflow_id": "click_player",
+      "command": "npm run check -- click_player"
+    },
+    {
+      "workflow_id": "click_nosolution",
+      "command": "npm run check -- click_nosolution"
     }
   ]
 }

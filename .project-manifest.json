@@ -228,6 +228,113 @@
       "consumers": [
         "domain/compiler.js"
       ]
+    },
+    {
+      "id": "click-constraint",
+      "paths": [
+        "domain/click-constraint.js"
+      ],
+      "responsibility": "校验点击交件的色样、显示槽、图像块与像素误差约束，并提供 RGB 欧氏距离。",
+      "consumers": [
+        "domain/click-compiler.js",
+        "domain/click-solve.js",
+        "domain/click-error.js"
+      ]
+    },
+    {
+      "id": "click-frames",
+      "paths": [
+        "domain/click-frames.js"
+      ],
+      "responsibility": "解析每原帧的 RGBA 与逐像素动作标注，按 matte 合成外观但保留动作。",
+      "consumers": [
+        "domain/click-compiler.js"
+      ]
+    },
+    {
+      "id": "click-solve",
+      "paths": [
+        "domain/click-solve.js"
+      ],
+      "responsibility": "回溯求解像素到显示槽的分配，保证每槽全片唯一动作、误差与槽数达标。",
+      "consumers": [
+        "domain/click-compiler.js"
+      ]
+    },
+    {
+      "id": "click-blocks",
+      "paths": [
+        "domain/click-blocks.js"
+      ],
+      "responsibility": "把原帧压成图像块，动作变化即在原时点切开，相邻同画布同动作才共用一块。",
+      "consumers": [
+        "domain/click-compiler.js"
+      ]
+    },
+    {
+      "id": "click-error",
+      "paths": [
+        "domain/click-error.js"
+      ],
+      "responsibility": "逐像素核验含背景边角的 RGB 欧氏误差是否全部达标。",
+      "consumers": [
+        "domain/click-compiler.js"
+      ]
+    },
+    {
+      "id": "click-decoder",
+      "paths": [
+        "domain/click-decoder.js"
+      ],
+      "responsibility": "只读解码普通 GIF89a 的索引画布并按透明跳过槽差分重建。",
+      "consumers": [
+        "domain/click-player.js",
+        "tools/workflow.js"
+      ]
+    },
+    {
+      "id": "click-player",
+      "paths": [
+        "domain/click-player.js"
+      ],
+      "responsibility": "依据 GIF 索引画布与静态槽表做任意跳时、回绕与点击动作查询。",
+      "consumers": [
+        "ui/click-product.js",
+        "tools/workflow.js"
+      ]
+    },
+    {
+      "id": "click-gif",
+      "paths": [
+        "domain/click-gif.js"
+      ],
+      "responsibility": "封装点击 GIF89a 并构建静态槽表文档。",
+      "consumers": [
+        "ui/click-product.js",
+        "tools/workflow.js"
+      ]
+    },
+    {
+      "id": "click-compiler",
+      "paths": [
+        "domain/click-compiler.js"
+      ],
+      "responsibility": "串联点击交件的校验、求解、分块、误差核验与槽表，无解即抛错不发布。",
+      "consumers": [
+        "ui/click-product.js",
+        "tools/workflow.js"
+      ]
+    },
+    {
+      "id": "click-demo",
+      "paths": [
+        "domain/click-demo.js"
+      ],
+      "responsibility": "提供含透明铺底、半透明、移动部件与同色动作切换的确定性点击示例。",
+      "consumers": [
+        "ui/click-product.js",
+        "tools/workflow.js"
+      ]
     }
   ],
   "workflows": [
@@ -403,6 +510,86 @@
       "success": "GIF89a 文件头与结束块有效，固定输入得到相同字节。",
       "failure": "运行该样例命令时，上述结果无法成立并触发断言失败。",
       "verification": "npm run check -- gif"
+    },
+    {
+      "id": "click_input",
+      "name": "点击素材校验",
+      "entry": "ui/click-product.js 与 tools/workflow.js",
+      "module_ids": ["click-compiler", "click-frames"],
+      "steps": ["使用点击示例进入 compileClick 流程", "RGBA 或动作标注长度不符时拒绝"],
+      "success": "RGBA 或动作标注长度不合画幅时拒绝载入。",
+      "failure": "运行该样例命令时，上述结果无法成立并触发断言失败。",
+      "verification": "npm run check -- click_input"
+    },
+    {
+      "id": "click_matte",
+      "name": "透明铺底与动作保留",
+      "entry": "ui/click-product.js 与 tools/workflow.js",
+      "module_ids": ["click-compiler", "click-frames"],
+      "steps": ["全透明背景按 matte 合成外观", "动作标注仍为无动作 0"],
+      "success": "全透明背景使用 matte 外观且动作标注不受透明度影响。",
+      "failure": "运行该样例命令时，上述结果无法成立并触发断言失败。",
+      "verification": "npm run check -- click_matte"
+    },
+    {
+      "id": "click_slots",
+      "name": "槽唯一动作与同色多槽",
+      "entry": "tools/workflow.js",
+      "module_ids": ["click-solve", "click-compiler"],
+      "steps": ["核验每显示槽全片唯一动作", "同 RGB 不同动作落到不同槽"],
+      "success": "每显示槽只对应一种动作，透明跳过槽不计部件，同色可多槽。",
+      "failure": "运行该样例命令时，上述结果无法成立并触发断言失败。",
+      "verification": "npm run check -- click_slots"
+    },
+    {
+      "id": "click_error",
+      "name": "逐像素欧氏误差",
+      "entry": "tools/workflow.js",
+      "module_ids": ["click-error", "click-compiler"],
+      "steps": ["对所有像素（含背景边角）计算 RGB 欧氏误差", "核验不超上限"],
+      "success": "全部像素误差达标，无违规像素。",
+      "failure": "运行该样例命令时，上述结果无法成立并触发断言失败。",
+      "verification": "npm run check -- click_error"
+    },
+    {
+      "id": "click_blocks",
+      "name": "图像块与时点切换",
+      "entry": "tools/workflow.js",
+      "module_ids": ["click-blocks", "click-compiler"],
+      "steps": ["同色动作变化在原时点切开", "核验块数上限与时长总和"],
+      "success": "块数受限、动作在原时点切换、原停留时长总和保持。",
+      "failure": "运行该样例命令时，上述结果无法成立并触发断言失败。",
+      "verification": "npm run check -- click_blocks"
+    },
+    {
+      "id": "click_decode",
+      "name": "GIF 索引画布重建",
+      "entry": "tools/workflow.js",
+      "module_ids": ["click-decoder", "click-gif"],
+      "steps": ["只解码普通 GIF89a", "按透明跳过槽差分重建并逐块比对"],
+      "success": "仅由 GIF 解出的索引画布与编译期逐块完全一致。",
+      "failure": "运行该样例命令时，上述结果无法成立并触发断言失败。",
+      "verification": "npm run check -- click_decode"
+    },
+    {
+      "id": "click_player",
+      "name": "只读播放器跳时回绕",
+      "entry": "tools/workflow.js",
+      "module_ids": ["click-player", "click-decoder"],
+      "steps": ["开两份独立播放器", "任意跳时、回绕并在原时点切换动作"],
+      "success": "两份播放器独立跳时与回绕正确，同色位置动作按时点切换。",
+      "failure": "运行该样例命令时，上述结果无法成立并触发断言失败。",
+      "verification": "npm run check -- click_player"
+    },
+    {
+      "id": "click_nosolution",
+      "name": "无解不发布",
+      "entry": "tools/workflow.js",
+      "module_ids": ["click-compiler", "click-solve"],
+      "steps": ["收紧槽数、块数、色样约束", "核验均抛错且不返回产物"],
+      "success": "任一约束无解即抛错，旧素材保持不变。",
+      "failure": "运行该样例命令时，上述结果无法成立并触发断言失败。",
+      "verification": "npm run check -- click_nosolution"
     }
   ],
   "complexity": {
@@ -486,6 +673,30 @@
           "gif"
         ],
         "description": "GIF89a 文件头与结束块有效，固定输入得到相同字节。"
+      },
+      {
+        "id": "click_slots",
+        "name": "槽唯一动作与同色多槽",
+        "workflow_ids": ["click_input", "click_matte", "click_slots"],
+        "description": "每个显示槽全片唯一动作，透明跳过槽不算部件，同 RGB 可占用不同槽。"
+      },
+      {
+        "id": "click_timing",
+        "name": "原时点动作切换与回绕",
+        "workflow_ids": ["click_blocks", "click_player"],
+        "description": "同色位置动作变化在原时点切开，跨轮回绕亦然，时长按原百分之一秒保持。"
+      },
+      {
+        "id": "click_feasibility",
+        "name": "约束达标与无解不发布",
+        "workflow_ids": ["click_error", "click_nosolution"],
+        "description": "色样、显示槽、图像块与逐像素欧氏误差全部达标，无解即抛错不发布。"
+      },
+      {
+        "id": "click_decode",
+        "name": "只读 GIF 解码",
+        "workflow_ids": ["click_decode"],
+        "description": "播放器只读取普通 GIF 解出的索引画布与静态槽表。"
       }
     ]
   }
